@@ -15,5 +15,13 @@ public class StudentMain {
             "Java MasterClass ");
             System.out.println(student);
         }
+
+        System.out.println("--------------------------------------------------");
+
+        Student pojoStudent = new Student("592300 6", "Charlie", "05/11/1995", "Java MasterClass");
+        LPAStudent recordStudent = new LPAStudent("592300 6", "Charlie", "05/11/1995", "Java MasterClass");
+
+        System.out.println("POJO Student: " + pojoStudent.getName() + " is taking " + pojoStudent.getClassList()); // fields are accessed using getter methods in the POJO class
+        System.out.println("Record Student: " + recordStudent.name() + " is taking " + recordStudent.classList()); // fields are accessed using accessor methods generated for the record
     }
 }
