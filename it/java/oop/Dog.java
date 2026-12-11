@@ -1,34 +1,78 @@
 package it.java.oop;
 
-public class Dog {
-    private static String name;
-    private int age;
+public class Dog extends Animal {
+    private String earShape;
+    private String tailShape;
 
-    public Dog(String name) {
-        Dog.name = name; // Using Dog.name to refer to the static variable name
-        this.age = 0; // Default age is set to 0
+    public Dog(){
+        super("Dog", "Medium", 30);
     }
 
-    public Dog(String name, int age) {
-        Dog.name = name; // Using Dog.name to refer to the static variable name
-        this.age = age;
+    public Dog(String type, double weight){
+        super(type, "Medium", weight);
     }
 
-    public void printDogId() {
-        System.out.println("Dog's name is: " + name + " and age is: " + age); //
+    public Dog(String type, String size, double weight) {
+        super(type, size, weight);
     }
 
-    // static method: can be called without creating an instance of the class
-    public static void printDogName() {
-        System.out.println("Dog's name is: " + name);
+    public Dog(String type, double weight, String earShape, String tailShape) {
+        super(type, weight < 15 ? "small" : (weight < 35 ? "medium" : "large"), weight);
+        this.earShape = earShape;
+        this.tailShape = tailShape;
     }
 
-    // instance method: can only be called on an instance of the class
-    public void bark() {
-        System.out.println("Woof! Woof!");
+    public String getEarShape() {
+        return earShape;
     }
 
-    // Diagram for static or instance methods:
-    // Should a method be static? -> Does it use fields (instance variables) or instance methods? 
-    // If yes, it should probably be an instance method. If no, it should probably be static.
+    
+
+    @Override
+    public void makeNoise() {
+        if(type == "Wolf"){
+            System.out.println("Ow Wooooo");
+        }
+        bark();
+        System.out.println();
+    }
+
+    @Override
+    public void move(String speed) {
+        super.move(speed);
+        //System.out.println("Dog walk, run, and wag their tail");
+        if(speed.equals("slow")){
+            walk();
+            wagTail();
+        } else if(speed.equals("fast")){
+            run();
+            bark();
+        }
+        System.out.println("");
+    }
+
+    private void bark() {
+        System.out.println("Woof ");
+    }
+
+    private void run() {
+        System.out.println("Dog Running ");
+    }
+
+    private void walk() {
+        System.out.println("Dog Walking ");
+    }
+
+    private void wagTail() {
+        System.out.println("Dog Wagging Tail ");
+    }
+
+    @Override
+    public String toString() {
+        return "Dog{" +
+                "earShape='" + earShape + '\'' +
+                ", tailShape='" + tailShape + '\'' +
+                "} " + super.toString();
+    }
+    
 }
