@@ -6,7 +6,7 @@ public class Movie {
     Polimorphism is a fundamental concept in object-oriented programming that allows objects of different classes to be treated as objects of a common superclass. 
     It enables a single interface to represent different underlying forms (data types). 
     In Java, polymorphism is primarily achieved through method overriding and interfaces.
-    
+
     */
 
     private String title;
@@ -58,6 +58,10 @@ class Adventure extends Movie {
                     "Scary Music", 
                     "Something Bad Happens"); // // %s is a placeholder for the string representation of the object, %n is a newline character
     }
+
+    public void watchAdventure() {
+        System.out.println("Watching an Adventure movie: " + this.getClass().getSimpleName());
+    }
 }
 
 class Comedy extends Movie {
@@ -75,6 +79,10 @@ class Comedy extends Movie {
                     "Something even funnier happens", 
                     "Happy ending"); // // %s is a placeholder for the string representation of the object, %n is a newline character
     }
+
+    public void watchComedy() {
+        System.out.println("Watching a Comedy movie: " + this.getClass().getSimpleName());
+    }
 }
 
 class ScienceFiction extends Movie {
@@ -91,6 +99,10 @@ class ScienceFiction extends Movie {
                     "Bad Aliens do bad stuff", 
                     "Space Guys chase Aliens", 
                     "Planet Blows up"); // // %s is a placeholder for the string representation of the object, %n is a newline character
+    }
+
+    public void watchScienceFiction() {
+        System.out.println("Watching a Science Fiction movie: " + this.getClass().getSimpleName());
     }
 }
 
