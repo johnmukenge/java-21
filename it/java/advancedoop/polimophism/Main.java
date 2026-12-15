@@ -68,7 +68,23 @@ public class Main {
         // Compile time polymorphism is achieved through method overloading, where multiple methods have the same name but different parameter lists. 
         // The method to be called is determined at compile time based on the arguments
         // passed to the method. This allows for different behaviors based on the number or types of arguments provided.
-        
+
+        // Different types of polymorphism in Java:
+        // 1. Compile-time polymorphism (method overloading): It allows multiple methods with the same name but different parameter lists within the same class. The method to be called is determined at compile time based on the arguments passed.
+        // 2. Runtime polymorphism (method overriding): It allows a subclass to provide a specific implementation of a method that is already defined in its superclass. The method to be called is determined at runtime based on the object's actual type.
+
+        Object unknownObject = Movie.getMovie("C", "Airplane");
+        if (unknownObject.getClass().getSimpleName().equals("Comedy")) { // Check if the simple name of the class is "Comedy"
+            Comedy comedyMovie = (Comedy) unknownObject; // Downcasting: Casting the Object reference back to Comedy to call the watchComedy() method
+            comedyMovie.watchComedy(); // Output: Airplane is a Comedy film
+        } else if (unknownObject instanceof Adventure) {
+            ((Adventure) unknownObject).watchAdventure(); // Downcasting: Casting the Object reference back to Adventure to call the watchAdventure() method
+        } else if (unknownObject instanceof ScienceFiction scienceFictionMovie) { //
+            scienceFictionMovie.watchScienceFiction();
+        } else {
+            System.out.println("Unknown movie type");
+        }
+
     }
     
 }
